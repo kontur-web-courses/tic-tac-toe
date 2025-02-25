@@ -7,11 +7,11 @@ const container = document.getElementById('fieldWrapper');
 startGame();
 addResetListener();
 
-function startGame () {
+function startGame() {
     renderGrid(3);
 }
 
-function renderGrid (dimension) {
+function renderGrid(dimension) {
     container.innerHTML = '';
 
     for (let i = 0; i < dimension; i++) {
@@ -31,9 +31,8 @@ let actualPlayer = CROSS;
 let gameOver = false;
 
 function cellClickHandler(row, col) {
-    if (gameOver) {
-        return;
-    }
+    if (gameOver) return;
+
     if (cellsData[row][col] === 0) {
         cellsData[row][col] = actualPlayer;
         renderSymbolInCell(actualPlayer, row, col);
@@ -145,10 +144,10 @@ function resetClickHandler() {
 }
 
 
-
 /* Test Function */
+
 /* Победа первого игрока */
-function testWin () {
+function testWin() {
     clickOnCell(0, 2);
     clickOnCell(0, 0);
     clickOnCell(2, 0);
@@ -159,7 +158,7 @@ function testWin () {
 }
 
 /* Ничья */
-function testDraw () {
+function testDraw() {
     clickOnCell(2, 0);
     clickOnCell(1, 0);
     clickOnCell(1, 1);
@@ -172,6 +171,6 @@ function testDraw () {
     clickOnCell(2, 2);
 }
 
-function clickOnCell (row, col) {
+function clickOnCell(row, col) {
     findCell(row, col).click();
 }
