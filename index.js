@@ -3,6 +3,14 @@ const ZERO = 'O';
 const EMPTY = ' ';
 
 const container = document.getElementById('fieldWrapper');
+let currentPlayer = CROSS;
+let board = [
+    [' ', ' ', ' '],
+    [' ', ' ', ' '],
+    [' ', ' ', ' ']
+];
+let gameOver = false;
+let winner = null;
 
 startGame();
 addResetListener();
@@ -27,13 +35,84 @@ function renderGrid (dimension) {
 }
 
 function cellClickHandler (row, col) {
-    // Пиши код тут
-    console.log(`Clicked on cell: ${row}, ${col}`);
+    if (gameOver || board[row][col] !== EMPTY)
+        return;
 
+    board[row][col] = currentPlayer;
+    renderSymbolInCell(currentPlayer, row, col);
 
-    /* Пользоваться методом для размещения символа в клетке так:
-        renderSymbolInCell(ZERO, row, col);
-     */
+    if (checkWinner()){
+        gameOver = true;
+        highlightWinningCells()
+        alert(`Победили "${currentPlayer}"`)
+    }
+    else if (checkDraw()){
+        gameOver = true;
+        alert("Победила дружба!")
+    }
+
+    currentPlayer = currentPlayer === CROSS ? ZERO : CROSS;
+}
+
+function checkWinner() {
+    for (let i = 0; i < 3; i++) {
+        if (board[i][0] === board[i][1] && board[i][1] === board[i][2] && board[i][0] !== EMPTY) {
+            winner = board[i][0];
+            return true;
+        }
+
+        if (board[0][i] === board[1][i] && board[1][i] === board[2][i] && board[0][i] !== EMPTY) {
+            winner = board[0][i];
+            return true;
+        }
+    }
+
+    if (board[0][0] === board[1][1] && board[1][1] === board[2][2] && board[0][0] !== EMPTY) {
+        winner = board[0][0];
+        return true;
+    }
+    if (board[0][2] === board[1][1] && board[1][1] === board[2][0] && board[0][2] !== EMPTY) {
+        winner = board[0][2];
+        return true;
+    }
+
+    return false;
+}
+
+function checkDraw() {
+    return board.every(row => row.every(cell => cell !== EMPTY)) && !winner;
+}
+
+function highlightWinningCells() {
+    if (winner === null)
+        return;
+
+    for (let i = 0; i < 3; i++) {
+        if (board[i][0] === board[i][1] && board[i][1] === board[i][2] && board[i][0] !== EMPTY) {
+            renderSymbolInCell(board[i][0], i, 0, 'red');
+            renderSymbolInCell(board[i][0], i, 1, 'red');
+            renderSymbolInCell(board[i][0], i, 2, 'red');
+
+            return;
+        }
+        if (board[0][i] === board[1][i] && board[1][i] === board[2][i] && board[0][i] !== EMPTY) {
+            renderSymbolInCell(board[0][i], 0, i, 'red');
+            renderSymbolInCell(board[0][i], 1, i, 'red');
+            renderSymbolInCell(board[0][i], 2, i, 'red');
+
+            return;
+        }
+    }
+
+    if (board[0][0] === board[1][1] && board[1][1] === board[2][2] && board[0][0] !== EMPTY) {
+        renderSymbolInCell(board[0][0], 0, 0, 'red');
+        renderSymbolInCell(board[0][0], 1, 1, 'red');
+        renderSymbolInCell(board[0][0], 2, 2, 'red');
+    } else if (board[0][2] === board[1][1] && board[1][1] === board[2][0] && board[0][2] !== EMPTY) {
+        renderSymbolInCell(board[0][2], 0, 2, 'red');
+        renderSymbolInCell(board[0][2], 1, 1, 'red');
+        renderSymbolInCell(board[0][2], 2, 0, 'red');
+    }
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
@@ -54,9 +133,17 @@ function addResetListener () {
 }
 
 function resetClickHandler () {
-    console.log('reset!');
-}
+    currentPlayer = CROSS;
+    board = [
+        [' ', ' ', ' '],
+        [' ', ' ', ' '],
+        [' ', ' ', ' ']
+    ];
+    gameOver = false;
+    winner = null;
 
+    startGame();
+}
 
 /* Test Function */
 /* Победа первого игрока */
