@@ -102,3 +102,10 @@ dist
 
 # TernJS port file
 .tern-port
+.idea/tic-tac-toe.iml
+.idea/modules.xml
+.idea/material_theme_project_new.xml
+.idea/vcs.xml
+.idea/workspace.xml
+/.idea
+.idea/workspace.xml
