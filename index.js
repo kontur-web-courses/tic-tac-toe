@@ -3,9 +3,13 @@ const ZERO = 'O';
 const EMPTY = ' ';
 
 const container = document.getElementById('fieldWrapper');
+let size = prompt('Введите размер поля', 3);
 
 let current_player = CROSS;
-let field = [[], [], []];
+const field = [];
+for (let i = 0; i < size; i++) {
+    field.push([])
+}
 let counter = 0;
 let hasWinner = false;
 
@@ -13,7 +17,7 @@ startGame();
 addResetListener();
 
 function startGame () {
-    renderGrid(3);
+    renderGrid(size);
 }
 
 function renderGrid (dimension) {
@@ -30,51 +34,81 @@ function renderGrid (dimension) {
         container.appendChild(row);
     }
 }
-function checkWinner(field) {
-    for (let i = 0; i < 3; i++) {
-        if (
-            field[i][0] &&
-            field[i][0] === field[i][1] &&
-            field[i][1] === field[i][2]
-        ) {
-            for (let j=0; j<3; j++)
-                renderSymbolInCell(field[i][0], i, j, color = '#900')
-            return field[i][0];
+function checkWinner() {
+
+    for (let i = 0; i < size; i++) {
+        if (field[i][0]) {
+            let same = true;
+
+            for (let j = 1; j < size; j++) {
+                if (field[i][j] !== field[i][0]) {
+                    same = false;
+                }
+            }
+
+            if (same) {
+                for (let j = 0; j < size; j++) {
+                    renderSymbolInCell(field[i][0], i, j, '#900');
+                }
+                return field[i][0];
+            }
         }
     }
 
-    for (let i = 0; i < 3; i++) {
-        if (
-            field[0][i] &&
-            field[0][i] === field[1][i] &&
-            field[1][i] === field[2][i]
-        ) {
-            for (let j=0; j<3; j++)
-                renderSymbolInCell(field[0][i], j, i, color = '#900')
-            return field[0][i];
+    for (let i = 0; i < size; i++) {
+        if (field[0][i]) {
+            let same = true;
+
+            for (let j = 1; j < size; j++) {
+                if (field[j][i] !== field[0][i]) {
+                    same = false;
+                }
+            }
+
+            if (same) {
+                for (let j = 0; j < size; j++) {
+                    renderSymbolInCell(field[0][i], j, i, '#900');
+                }
+                return field[0][i];
+            }
         }
     }
 
-    if (
-        field[0][0] &&
-        field[0][0] === field[1][1] &&
-        field[1][1] === field[2][2]
-    ) {
-        for (let i=0; i<3; i++)
-            renderSymbolInCell(field[i][i], i, i, color = '#900')
-        return field[0][0];
+    if (field[0][0]) {
+        let same = true;
+
+        for (let i = 1; i < size; i++) {
+            if (field[i][i] !== field[0][0]) {
+                same = false;
+            }
+        }
+
+        if (same) {
+            for (let i = 0; i < size; i++) {
+                renderSymbolInCell(field[0][0], i, i, '#900');
+            }
+            return field[0][0];
+        }
     }
 
-    if (
-        field[0][2] &&
-        field[0][2] === field[1][1] &&
-        field[1][1] === field[2][0]
-    ) {
-        for (let i=0; i<3; i++)
-            renderSymbolInCell(field[i][2 - i], i, 2 - i, color = '#900')
-        return field[0][2];
+    if (field[0][size - 1]) {
+        let same = true;
+
+        for (let i = 1; i < size; i++) {
+            if (field[i][size - 1 - i] !== field[0][size - 1]) {
+                same = false;
+            }
+        }
+
+        if (same) {
+            for (let i = 0; i < size; i++) {
+                renderSymbolInCell(field[0][size - 1], i, size - 1 - i, '#900');
+            }
+            return field[0][size - 1];
+        }
     }
 
+    return null;
 }
 function cellClickHandler (row, col) {
     if (hasWinner) {
@@ -93,12 +127,12 @@ function cellClickHandler (row, col) {
         current_player = CROSS;
     }
     counter++;
-    const winner = checkWinner(field);
+    const winner = checkWinner();
 
     if (winner) {
         alert(`Победил ${winner}`);
         hasWinner = true;
-    } else if (counter === 9) {
+    } else if (counter === size * size) {
         alert("Победила дружба")
     }
 
@@ -132,8 +166,8 @@ function resetClickHandler () {
     current_player = CROSS;
     counter = 0;
     hasWinner = false;
-    for (let row = 0; row < 3; row++) {
-        for (let col = 0; col < 3; col++) {
+    for (let row = 0; row < size; row++) {
+        for (let col = 0; col < size; col++) {
             renderSymbolInCell(EMPTY, row, col);
             field[row][col] = undefined;
         }
