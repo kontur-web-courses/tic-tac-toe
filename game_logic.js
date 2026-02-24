@@ -16,11 +16,12 @@ class GameLogic{
 
     PlaceFigure (row, col){
         const index = this.IndexCell(row, col);
+        console.log(index);
         this.board[index] = this.currentFigure;
         this.currentFigure = !this.currentFigure;
     }
 
     IndexCell(row, col){
-        return (row - 1) * 3 + (col - 1)
+        return (row - 1) * 3 + (col - 1);
     }
 }
