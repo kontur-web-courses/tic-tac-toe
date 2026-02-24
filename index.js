@@ -1,6 +1,13 @@
 const CROSS = 'X';
 const ZERO = 'O';
 const EMPTY = ' ';
+const COLOR_RED = '#ff0000';
+
+let FIELD = [[EMPTY, EMPTY, EMPTY], [EMPTY, EMPTY, EMPTY], [EMPTY, EMPTY, EMPTY]];
+let MAXCOUNT = 0;
+let endFlag = false;
+let winner = null;
+
 
 const container = document.getElementById('fieldWrapper');
 
@@ -27,13 +34,62 @@ function renderGrid (dimension) {
 }
 
 function cellClickHandler (row, col) {
-    // Пиши код тут
+    if (endFlag) return;
+    
+    currentPlayer = MAXCOUNT++ % 2 === 0 ? CROSS : ZERO;
+    if (FIELD[row][col] !== EMPTY) {
+        console.log('Cell is not empty!');
+        return;
+    }
     console.log(`Clicked on cell: ${row}, ${col}`);
+    FIELD[row][col] = currentPlayer;
+    renderSymbolInCell(currentPlayer, row, col);
+    let winCells = checkWin();
+    if (winCells !== null) {
+        winCells.forEach(cell => 
+            renderSymbolInCell(FIELD[cell[0]][cell[1]], cell[0], cell[1], COLOR_RED));
+        endFlag = true;
+    } else{
+        PrintDrowIfEnd();
+    }
+}
 
+function checkWin () {
+    for (let i = 0; i < FIELD.length; i++) {
+        if (FIELD[i][0] === FIELD[i][1] && FIELD[i][1] === FIELD[i][2] && FIELD[i][0] !== EMPTY) {
+            alert('Победил игрок ' + FIELD[i][0]);
+            return [[i, 0], [i, 1], [i, 2]];
+        }
+        if (FIELD[0][i] === FIELD[1][i] && FIELD[1][i] === FIELD[2][i] && FIELD[0][i] !== EMPTY) {
+            alert('Победил игрок ' + FIELD[0][i]);
+            return [[0, i], [1, i], [2, i]];
+        }
+    } 
+    
+    if (FIELD[0][0] === FIELD[1][1] && FIELD[1][1] === FIELD[2][2] && FIELD[0][0] !== EMPTY) {
+        alert('Победил игрок ' + FIELD[0][0]);
+        return [[0, 0], [1, 1], [2, 2]];
+    }
+    if (FIELD[0][2] === FIELD[1][1] && FIELD[1][1] === FIELD[2][0] && FIELD[0][2] !== EMPTY) {
+        alert('Победил игрок ' + FIELD[0][2]);
+        return [[0, 2], [1, 1], [2, 0]];
+    }
 
-    /* Пользоваться методом для размещения символа в клетке так:
-        renderSymbolInCell(ZERO, row, col);
-     */
+    return null;
+}
+
+function PrintDrowIfEnd(){
+    if (MAXCOUNT === 9){
+        alert("Победила дружба");
+        endFlag = true;
+    }
+}
+
+function resetClickHandler () {
+    FIELD = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]];
+    MAXCOUNT = 0;
+    endFlag = false;
+    console.log('reset!');
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
@@ -53,9 +109,6 @@ function addResetListener () {
     resetButton.addEventListener('click', resetClickHandler);
 }
 
-function resetClickHandler () {
-    console.log('reset!');
-}
 
 
 /* Test Function */
