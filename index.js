@@ -4,15 +4,15 @@ const EMPTY = " ";
 
 const container = document.getElementById("fieldWrapper");
 
-const field = [
+let FIELD = [
   [null, null, null],
   [null, null, null],
   [null, null, null],
 ];
-let player = true;
-let counter = 0;
-let size = 3;
-let winner = false;
+let PLAYER_IS_CROSS = true;
+let COUNTER = 0;
+let SIZE = 3;
+let WINNER = null;
 let winnerRow = -1;
 let winnerCol = -1;
 let winnerRight = false;
@@ -20,7 +20,7 @@ let winnerLeft = false;
 startGame();
 addResetListener();
 function startGame() {
-  renderGrid(size);
+  renderGrid(SIZE);
 }
 
 function renderGrid(dimension) {
@@ -41,13 +41,19 @@ function renderGrid(dimension) {
 function cellClickHandler(row, col) {
   // Пиши код тут
   console.log(`Clicked on cell: ${row}, ${col}`);
-  if (field[row][col] === null) {
-    field[row][col] = player;
-    renderSymbolInCell(player ? CROSS : ZERO, row, col);
-    player = !player;
-    checkWinner()
-    counter++;
-  } else if (counter === size * size) {
+  if (WINNER !== null) return;
+  if (FIELD[row][col] === null) {
+    FIELD[row][col] = PLAYER_IS_CROSS;
+    renderSymbolInCell(PLAYER_IS_CROSS ? CROSS : ZERO, row, col);
+    PLAYER_IS_CROSS = !PLAYER_IS_CROSS;
+    checkWinner();
+    if (WINNER !== null) {
+      console.log("winner", WINNER);
+      colorWinner();
+      alert(PLAYER_IS_CROSS ? "Нолики" : "Крестики");
+    }
+    COUNTER++;
+  } else if (COUNTER === SIZE * SIZE) {
     alert("Победила дружба");
   }
 
@@ -57,72 +63,89 @@ function cellClickHandler(row, col) {
 }
 
 function checkWinner() {
-  for (let i = 0; i < field.length; i++) {
+  for (let i = 0; i < SIZE; i++) {
     let found = true;
-    for (let j = 0; j < field[i].length; j++) {
-      if (j > 0 && field[i][j - 1] !== field[i][j] || field[i][j] === null) {
+    for (let j = 0; j < SIZE; j++) {
+      if ((j > 0 && FIELD[i][j - 1] !== FIELD[i][j]) || FIELD[i][j] === null) {
         found = false;
         break;
       }
     }
     if (found) {
-      winner = field[i][0];
+      console.log("found row", i);
+      WINNER = FIELD[i][0];
       winnerRow = i;
-      colorWinner();
-      alert(player ? "Нолики" : "Крестики");
       break;
     }
   }
-  for (let i = 0; i < field.length; i++) {
+
+  for (let i = 0; i < SIZE; i++) {
     let found = true;
-    for (let j = 0; j < field[i].length; j++) {
-      if (j > 0 && field[j - 1][i] !== field[j][i] || field[j][i] === null) {
+    for (let j = 0; j < SIZE; j++) {
+      if ((j > 0 && FIELD[j - 1][i] !== FIELD[j][i]) || FIELD[j][i] === null) {
         found = false;
         break;
       }
     }
     if (found) {
-      winner = field[0][i];
+      console.log("found column", i);
+      WINNER = FIELD[0][i];
       winnerCol = i;
-      colorWinner();
-      alert(player ? "Нолики" : "Крестики");
       break;
     }
   }
 
   let found = true;
-  for (let i = 0; i < size; i++) {
-    if (i > 0 && field[i - 1][size - i - 1] !== field[i][i] || field[i][i] === null) {
+  for (let i = 0; i < SIZE; i++) {
+    if (
+      (i > 0 && FIELD[i - 1][i - 1] !== FIELD[i][i]) ||
+      FIELD[i][i] === null
+    ) {
       found = false;
-    }
-    if (found) {
-      winner = field[i][0];
-      winnerRight = true;
       break;
     }
   }
-  for (let i = 0; i < size; i++) {
+  console.log(found);
+  if (found) {
+    console.log("found on main diagonal");
+    WINNER = FIELD[0][0];
+    winnerRight = true;
+  }
+  found = true;
+  for (let i = 0; i < SIZE; i++) {
     if (
-      i > 0 && field[i - 1][size - i - 1] !== field[i][size - i || field[i][i] === null]
+      (i > 0 && FIELD[i - 1][SIZE - i] !== FIELD[i][SIZE - i - 1]) ||
+      FIELD[i][SIZE - i - 1] === null
     ) {
+      console.log(i);
       found = false;
     }
-    if (found) {
-      winner = field[i][0];
-      winnerLeft = true;
-      break;
-    }
+  }
+  if (found) {
+    WINNER = FIELD[0][SIZE - 1];
+    winnerLeft = true;
   }
 }
 
 function colorWinner() {
   if (winnerCol !== -1) {
-    for (let i = 0; i < size; i++) {
+    for (let i = 0; i < SIZE; i++) {
       findCell(i, winnerCol).style.color = "red";
     }
-  } else if (winnerRow !== -1) {
-    for (let i = 0; i < size; i++) {
+  }
+  if (winnerRow !== -1) {
+    for (let i = 0; i < SIZE; i++) {
       findCell(winnerRow, i).style.color = "red";
+    }
+  }
+  if (winnerRight) {
+    for (let i = 0; i < SIZE; i++) {
+      findCell(i, i).style.color = "red";
+    }
+  }
+  if (winnerLeft) {
+    for (let i = 0; i < SIZE; i++) {
+      findCell(i, SIZE - i - 1).style.color = "red";
     }
   }
 }
@@ -146,6 +169,24 @@ function addResetListener() {
 
 function resetClickHandler() {
   console.log("reset!");
+  FIELD = [
+    [null, null, null],
+    [null, null, null],
+    [null, null, null],
+  ];
+  PLAYER_IS_CROSS = true;
+  COUNTER = 0;
+  SIZE = 3;
+  WINNER = null;
+  winnerRow = -1;
+  winnerCol = -1;
+  winnerRight = false;
+  winnerLeft = false;
+  for (let i = 0; i < SIZE; i++) {
+    for (let j = 0; j < SIZE; j++) {
+      findCell(i, j).textContent = EMPTY;
+    }
+  }
 }
 
 /* Test Function */
