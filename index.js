@@ -4,7 +4,7 @@ const EMPTY = ' ';
 
 const container = document.getElementById('fieldWrapper');
 let grid = [];
-let actionNum = 1; 
+let actionNum = 1;
 let gameOver = false; 
 
 startGame();
@@ -37,10 +37,8 @@ function renderGrid(dimension) {
 }
 
 function cellClickHandler(row, col) {
-    if (gameOver) 
-        return;
-    if (grid[row][col] !== EMPTY) 
-        return;
+    if (gameOver) return;
+    if (grid[row][col] !== EMPTY) return;
 
     if (actionNum % 2 === 1) {
         grid[row][col] = CROSS;
@@ -50,8 +48,8 @@ function cellClickHandler(row, col) {
         renderSymbolInCell(ZERO, row, col);
     }
 
-    const winner = getGridState(grid);
-    if (winner !== EMPTY) {
+    const winner = getWinner(grid);
+    if (winner) {
         alert(`${winner} победил`);
         highlightWinnerCells(grid, winner);
         gameOver = true;
@@ -66,24 +64,37 @@ function cellClickHandler(row, col) {
     }
 }
 
-
-function getGridState(grid){
-    for (let index = 0; index < grid.length; index++) {
-        if (grid[index][0] === grid[index][1] === grid[index][2] !== EMPTY){
-            return grid[index][0] == CROSS ? CROSS : ZERO;
-        }
-        if (grid[0][index] === grid[1][index] === grid[2][index] !== EMPTY){
-            return grid[0][index] == CROSS ? CROSS : ZERO
+function getWinner(grid) {
+    for (let row = 0; row < 3; row++) {
+        if (grid[row][0] !== EMPTY && 
+            grid[row][0] === grid[row][1] && 
+            grid[row][1] === grid[row][2]) {
+            return grid[row][0];
         }
     }
 
-    if ((grid[0][0] === grid[1][1] === grid[2][2] !== EMPTY) ||
-        (grid[2][0] === grid[1][1] === grid[0][2] !== EMPTY)){
-            return grid[1][1] == CROSS ? CROSS : ZERO
+    for (let col = 0; col < 3; col++) {
+        if (grid[0][col] !== EMPTY && 
+            grid[0][col] === grid[1][col] && 
+            grid[1][col] === grid[2][col]) {
+            return grid[0][col];
         }
-    return EMPTY;
-}
+    }
 
+    if (grid[0][0] !== EMPTY && 
+        grid[0][0] === grid[1][1] && 
+        grid[1][1] === grid[2][2]) {
+        return grid[0][0];
+    }
+
+    if (grid[0][2] !== EMPTY && 
+        grid[0][2] === grid[1][1] && 
+        grid[1][1] === grid[2][0]) {
+        return grid[0][2];
+    }
+
+    return null;
+}
 
 function highlightWinnerCells(grid, winner) {
     for (let row = 0; row < 3; row++) {
