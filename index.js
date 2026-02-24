@@ -7,7 +7,10 @@ class GameLogic{
     CheckWin () {
         const win_coord = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
         for(const coords of win_coord){
-            if (this.board[coords[0]] === this.board[coords[1]] === this.board[coords[2]]){
+            console.log(coords);
+            console.log(this.currentFigure);
+            console.log(this.board);
+            if (this.board[coords[1]] && this.board[coords[0]] && this.board[coords[2]] && (this.board[coords[0]] == this.board[coords[1]]) && (this.board[coords[1]] == this.board[coords[2]]) && (this.board[coords[0]] == this.board[coords[2]])){
                 return coords;
             }
         }
@@ -16,12 +19,14 @@ class GameLogic{
 
     PlaceFigure (row, col){
         const index = this.IndexCell(row, col);
+        console.log(index);
         this.board[index] = this.currentFigure;
         this.currentFigure = !this.currentFigure;
+        console.log(this.currentFigure);
     }
 
     IndexCell(row, col){
-        return (row - 1) * 3 + (col - 1)
+        return (row) * 3 + (col)
     }
 }
 
@@ -66,10 +71,11 @@ function cellClickHandler (row, col) {
     else{
         figure = ZERO
     }
-    renderSymbolInCell(figure, row, col)
+    renderSymbolInCell(figure, row, col);
+    game.PlaceFigure(row, col);
     let finish = game.CheckWin();
-    if (finish.length !== 0){
-        alert(game.currentFigure);
+    if (finish.length != 0){
+        alert(figure);
     }
 }
 
