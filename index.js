@@ -89,7 +89,10 @@ function resetClickHandler () {
 function checkWinner() {
     const winLines = [];
 
+<<<<<<< HEAD
     // Строки и столбцы
+=======
+>>>>>>> origin/Full_solve
     for (let row = 0; row < dimension; row++) {
         const rowCells = [];
         const colCells = [];
@@ -102,7 +105,10 @@ function checkWinner() {
         winLines.push(rowCells, colCells);
     }
 
+<<<<<<< HEAD
     // Диагонали
+=======
+>>>>>>> origin/Full_solve
     const mainDiagonal = [];
     const secondaryDiagonal = [];
 
@@ -113,7 +119,10 @@ function checkWinner() {
 
     winLines.push(mainDiagonal, secondaryDiagonal);
 
+<<<<<<< HEAD
     // Проверка линий
+=======
+>>>>>>> origin/Full_solve
     for (const currentLine of winLines) {
         const values = currentLine.map(cell => field[cell.r][cell.c]);
 
