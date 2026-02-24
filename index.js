@@ -10,8 +10,8 @@ class GameLogic{
             if (this.board[coords[0]] === this.board[coords[1]] === this.board[coords[2]]){
                 return coords;
             }
-        return [];
         }
+        return [];
     }
 
     PlaceFigure (row, col){
@@ -68,8 +68,8 @@ function cellClickHandler (row, col) {
     }
     renderSymbolInCell(figure, row, col)
     let finish = game.CheckWin();
-    if (finish.length != 0){
-        // КОНЕЦ ИГРЫ
+    if (finish.length !== 0){
+        alert(game.currentFigure);
     }
 }
 
