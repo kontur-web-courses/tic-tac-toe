@@ -7,8 +7,24 @@ const container = document.getElementById('fieldWrapper');
 startGame();
 addResetListener();
 
+let field = [
+    [' ', ' ', ' '],
+    [' ', ' ', ' '],
+    [' ', ' ', ' ']
+];
+
+let size = 3;
+let field = [];
+let currentPlayer = CROSS;
+let gameOver = false;
+
+
+
 function startGame () {
-    renderGrid(3);
+    field = Array.from({ length: size }, () => Array(size).fill(EMPTY));
+    currentPlayer = CROSS;
+    gameOver = false;
+    renderGrid(size);
 }
 
 function renderGrid (dimension) {
@@ -27,13 +43,16 @@ function renderGrid (dimension) {
 }
 
 function cellClickHandler (row, col) {
-    // Пиши код тут
-    console.log(`Clicked on cell: ${row}, ${col}`);
 
+    if (gameOver) return;
 
-    /* Пользоваться методом для размещения символа в клетке так:
-        renderSymbolInCell(ZERO, row, col);
-     */
+    if (field[row][col] !== EMPTY) return;
+
+    field[row][col] = currentPlayer;
+
+    renderSymbolInCell(currentPlayer, row, col);
+
+    currentPlayer = currentPlayer === CROSS ? ZERO : CROSS;
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
