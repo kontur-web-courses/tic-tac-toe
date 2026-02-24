@@ -3,6 +3,10 @@ const ZERO = 'O';
 const EMPTY = ' ';
 
 const container = document.getElementById('fieldWrapper');
+let board = [[null, null, null], [null, null, null], [null, null, null]];
+let currentSign = CROSS;
+let win = false;
+let size = 3;
 
 startGame();
 addResetListener();
@@ -27,13 +31,69 @@ function renderGrid (dimension) {
 }
 
 function cellClickHandler (row, col) {
-    // Пиши код тут
-    console.log(`Clicked on cell: ${row}, ${col}`);
+    if (win)
+    {
+        return;
+    }
+    if (board[row][col] === null) {
+        board[row][col] = currentSign;
+        renderSymbolInCell(currentSign, row, col)
+        win = checkWinner(row, col);
+        if (win)
+        {
+            alert(`Победил ${currentSign}`)
+        }
+        if (!friendship() && !win)
+        {
+            alert(`Победила дружба`)
+            win = true;
+        }
+        currentSign = currentSign === CROSS ? ZERO : CROSS;
+        console.log(`Clicked on cell: ${row}, ${col}`);
+    }
+}
+
+function checkWinner(row, col)
+{
+    if (board[row][0] === board[row][1] && board[row][1] === board[row][2]) {
+        renderSymbolInCell(currentSign, row, 0, "red");
+        renderSymbolInCell(currentSign, row, 1, "red");
+        renderSymbolInCell(currentSign, row, 2, "red");
+        return true;
+    }
+    if (board[0][col] === board[1][col] && board[1][col] === board[2][col]) {
+        renderSymbolInCell(currentSign, 0, col, "red");
+        renderSymbolInCell(currentSign, 1, col, "red");
+        renderSymbolInCell(currentSign, 2, col, "red");
+        return true;
+    }
+    if (board[0][0] === board[1][1] && board[1][1] === board[2][2] && board[1][1] != null) {
+        renderSymbolInCell(currentSign, 0, 0, "red");
+        renderSymbolInCell(currentSign, 1, 1, "red");
+        renderSymbolInCell(currentSign, 2, 2, "red");
+        return true;
+    }
+    if (board[0][2] === board[1][1] && board[1][1] === board[2][0] && board[1][1] != null) {
+        renderSymbolInCell(currentSign, 0, 2, "red");
+        renderSymbolInCell(currentSign, 1, 1, "red");
+        renderSymbolInCell(currentSign, 2, 0, "red");
+        return true;
+    }
+    return false;
+}
 
 
-    /* Пользоваться методом для размещения символа в клетке так:
-        renderSymbolInCell(ZERO, row, col);
-     */
+
+function friendship() {
+    let flag = false;
+    for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+            if (board[i][j] === null) {
+                flag = true;
+            }
+        }
+    }
+    return flag;
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
@@ -54,6 +114,14 @@ function addResetListener () {
 }
 
 function resetClickHandler () {
+    win = false;
+    board = [[null, null, null], [null, null, null], [null, null, null]];
+    for( let i = 0; i < 3; i++ )
+    {
+        for (let j = 0; j < 3; j++)
+            renderSymbolInCell(EMPTY, i, j);
+    }
+    currentSign = CROSS;
     console.log('reset!');
 }
 
