@@ -35,8 +35,9 @@ function cellClickHandler (row, col) {
         return;
     }
 
-    FIELD[row][col] = currentField;
     renderSymbolInCell(currentField, row, col);
+    FIELD[row][col] = currentField;
+    currentField = currentField === CROSS ? ZERO : CROSS;
 
     console.log(`Игрок ${currentField} сходил в клетку: ${row}, ${col}`);
 
@@ -44,7 +45,7 @@ function cellClickHandler (row, col) {
         alert("Победила дружба");
     }
 
-    currentField = currentField === CROSS ? ZERO : CROSS;
+
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
@@ -92,11 +93,13 @@ function checkWin() {
                 else if (FIELD[j][i] === ZERO) {
                     str--;
                 }
-            }}
+            }
         if (colum === 3) return [FIELD.length, i, CROSS]
         if (str === 3) return [i, FIELD.length, CROSS]
         if (colum === -3) return [FIELD.length, i, ZERO]
         if (str === -3) return [i, FIELD.length, ZERO]
+    }
+
 
         let d1 = 0;
         let d2 = 0;
@@ -104,13 +107,13 @@ function checkWin() {
             if (FIELD[j][j] === CROSS) {
                 d1++;
             }
-            else if (FIELD[j][j] === CROSS) {
+            else if (FIELD[j][j] === ZERO) {
                 d1--;
             }
-            if (FIELD[j][FIELD.length - j] === CROSS) {
+            if (FIELD[j][FIELD.length - j - 1] === CROSS) {
                 d2++;
             }
-            else if (FIELD[j][FIELD.length - j] === CROSS) {
+            else if (FIELD[j][FIELD.length - j - 1] === ZERO) {
                 d2--;
             }
         }
@@ -137,7 +140,7 @@ function winChecker() {
         if (str === col && col === FIELD.length){
             drawDiag1(symbol)
         }
-        else if (col === -1 && str === FIELD.length){
+        else if (col === -1){
             drawDiag2(symbol)
         }
         else if (str === FIELD.length){
@@ -154,19 +157,19 @@ function winChecker() {
 
 function drawCol(col, symbol) {
     for (let i = 0; i < FIELD.length; i++) {
-        renderSymbolInCell(symbol ,i,col,"red")
+        renderSymbolInCell(symbol ,col,i,"red")
     }
 
 }
 function drawStr(str, symbol) {
     for (let i = 0; i < FIELD.length; i++) {
-        renderSymbolInCell(symbol ,str,i,"red")
+        renderSymbolInCell(symbol ,i,str,"red")
     }
 }
 
 function drawDiag2(symbol) {
     for (let i = 0; i < FIELD.length; i++) {
-        renderSymbolInCell(symbol ,i,FIELD.length - i,"red")
+        renderSymbolInCell(symbol ,i,FIELD.length - i - 1,"red")
     }
 }
 function drawDiag1(symbol) {
