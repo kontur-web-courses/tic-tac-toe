@@ -3,6 +3,15 @@ const ZERO = 'O';
 const EMPTY = ' ';
 
 const container = document.getElementById('fieldWrapper');
+let field = [
+  [EMPTY, EMPTY, EMPTY],
+  [EMPTY, EMPTY, EMPTY],
+  [EMPTY, EMPTY, EMPTY]
+];
+let counter = 0;
+
+let gameOver = false;
+const dimension = 3;
 
 startGame();
 addResetListener();
@@ -27,13 +36,30 @@ function renderGrid (dimension) {
 }
 
 function cellClickHandler (row, col) {
-    // Пиши код тут
+    if (gameOver) return;
+
     console.log(`Clicked on cell: ${row}, ${col}`);
 
+    if (field[row][col] !== EMPTY) return;
 
-    /* Пользоваться методом для размещения символа в клетке так:
-        renderSymbolInCell(ZERO, row, col);
-     */
+    const currentMove = counter % 2 === 0 ? CROSS : ZERO;
+
+    field[row][col] = currentMove;
+    renderSymbolInCell(currentMove, row, col);
+
+    counter++;
+
+    const winningLine = checkWinner();
+    if (winningLine) {
+        paintWinnerCells(winningLine);
+        gameOver = true;
+        return;
+    }
+
+    if (counter === dimension * dimension) {
+        gameOver = true;
+        alert("Победила дружба");
+    }
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
@@ -54,7 +80,53 @@ function addResetListener () {
 }
 
 function resetClickHandler () {
-    console.log('reset!');
+    field = Array.from({ length: dimension }, () => Array(dimension).fill(EMPTY));
+    counter = 0;
+    gameOver = false;
+    renderGrid(dimension);
+}
+
+function checkWinner() {
+    const winLines = [];
+
+    for (let row = 0; row < dimension; row++) {
+        const rowCells = [];
+        const colCells = [];
+
+        for (let col = 0; col < dimension; col++) {
+            rowCells.push({ r: row, c: col });
+            colCells.push({ r: col, c: row });
+        }
+
+        winLines.push(rowCells, colCells);
+    }
+
+    const mainDiagonal = [];
+    const secondaryDiagonal = [];
+
+    for (let i = 0; i < dimension; i++) {
+        mainDiagonal.push({ r: i, c: i });
+        secondaryDiagonal.push({ r: i, c: dimension - 1 - i });
+    }
+
+    winLines.push(mainDiagonal, secondaryDiagonal);
+
+    for (const currentLine of winLines) {
+        const values = currentLine.map(cell => field[cell.r][cell.c]);
+
+        if (values[0] !== EMPTY && values.every(v => v === values[0])) {
+            alert(`Победил ${values[0]}`);
+            return currentLine;
+        }
+    }
+
+    return null;
+}
+
+function paintWinnerCells(winningLine) {
+    for (const cell of winningLine) {
+        renderSymbolInCell(field[cell.r][cell.c], cell.r, cell.c, 'red');
+    }
 }
 
 
