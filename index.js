@@ -10,7 +10,7 @@ class GameLogic{
             console.log(coords);
             console.log(this.currentFigure);
             console.log(this.board);
-            if (this.board[coords[0]] === this.board[coords[1]] === this.board[coords[2]]){
+            if (this.board[coords[1]] && this.board[coords[0]] && this.board[coords[2]] && (this.board[coords[0]] == this.board[coords[1]]) && (this.board[coords[1]] == this.board[coords[2]]) && (this.board[coords[0]] == this.board[coords[2]])){
                 return coords;
             }
         }
@@ -74,7 +74,7 @@ function cellClickHandler (row, col) {
     renderSymbolInCell(figure, row, col);
     game.PlaceFigure(row, col);
     let finish = game.CheckWin();
-    if (finish.length !== 0){
+    if (finish.length != 0){
         alert(figure);
     }
 }
