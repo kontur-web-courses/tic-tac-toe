@@ -8,6 +8,22 @@ const grid = [[EMPTY, EMPTY, EMPTY], [EMPTY, EMPTY, EMPTY], [EMPTY, EMPTY, EMPTY
 startGame();
 addResetListener();
 
+const actionNum = 1;
+while (actionNum < 9) {
+    const gridState = getGridState(grid);
+    if (gridState !== EMPTY){
+            alert(`${gridState} победил`)
+            break
+    }
+
+    actionNum++;
+}
+
+if (actionNum == 9){
+    alert("Победила дружба")
+}
+
+
 function startGame () {
     renderGrid(3);
 }
