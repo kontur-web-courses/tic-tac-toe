@@ -18,26 +18,26 @@ function startGame() {
 
 function renderGrid(dimension) {
     container.innerHTML = '';
+    let gameState = Object();
+    gameState.hasWinner = false;
 
     for (let i = 0; i < dimension; i++) {
         const row = document.createElement('tr');
         for (let j = 0; j < dimension; j++) {
             const cell = document.createElement('td');
             cell.textContent = EMPTY;
-            cell.addEventListener('click', () => cellClickHandler(i, j));
+            cell.addEventListener('click', () => cellClickHandler(i, j, gameState));
             row.appendChild(cell);
         }
         container.appendChild(row);
     }
 }
 
-function cellClickHandler (row, col) {
-    // Проверяем, не занята ли клетка
-    if (field[row][col] !== EMPTY) {
+function cellClickHandler (row, col, gameState) {
+    if (gameState.hasWinner || field[row][col] !== EMPTY) {
         return;
     }
-    
-    // Определяем текущего игрока 
+
     let filledCount = 0;
     for (let i = 0; i < 3; i++) {
         for (let j = 0; j < 3; j++) {
@@ -52,19 +52,17 @@ function cellClickHandler (row, col) {
     field[row][col] = currentPlayer;
 
     renderSymbolInCell(currentPlayer, row, col);
-    
-    // Проверяем победителя
+
     const winner = checkWinner();
     if (winner) {
+        gameState.hasWinner = true;
         const winnerName = (winner === CROSS) ? 'Крестики' : 'Нолики';
         alert(`Победитель: ${winnerName} (${winner})!`);
         return;
     }
 
-    // ничья
     if (checkDraw()) {
         alert('Победила дружба!');
-        return;
     }
 }
 
@@ -135,15 +133,12 @@ function addResetListener() {
 }
 
 function resetClickHandler() {
-    console.log('reset!');
-    // Очищаем поле
     for (let i = 0; i < 3; i++) {
         for (let j = 0; j < 3; j++) {
             field[i][j] = EMPTY;
+            renderSymbolInCell(EMPTY, i, j);
         }
     }
-    // Перерисовываем сетку
-    renderGrid(3);
 }
 
 
