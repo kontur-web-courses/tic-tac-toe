@@ -1,9 +1,10 @@
 const CROSS = 'X';
 const ZERO = 'O';
 const EMPTY = ' ';
-let FIELD = [[], [], []];
+let field = [[], [], []];
 let move = CROSS;
 let count = 0;
+let endGame = false;
 
 const container = document.getElementById('fieldWrapper');
 
@@ -30,11 +31,15 @@ function renderGrid(dimension) {
 }
 
 function checkWin(field) {
+    if (endGame) {
+        return;
+    }
     if (field[0][0] && field[0][0] === field[0][1] && field[0][1] === field[0][2]) {
         renderSymbolInCell(field[0][0], 0, 0, 'red');
         renderSymbolInCell(field[0][0], 0, 1, 'red');
         renderSymbolInCell(field[0][0], 0, 2, 'red');
         alert(field[0][0]);
+        endGame = true;
     }
 
     if (field[1][0] && field[1][0] === field[1][1] && field[1][1] === field[1][2]) {
@@ -42,6 +47,7 @@ function checkWin(field) {
         renderSymbolInCell(field[1][0], 1, 1, 'red');
         renderSymbolInCell(field[1][0], 1, 2, 'red');
         alert(field[1][0]);
+        endGame = true;
     }
 
     if (field[2][0] && field[2][0] === field[2][1] && field[2][1] === field[2][2]) {
@@ -49,6 +55,7 @@ function checkWin(field) {
         renderSymbolInCell(field[2][0], 2, 1, 'red');
         renderSymbolInCell(field[2][0], 2, 2, 'red');
         alert(field[2][0]);
+        endGame = true;
     }
 
     if (field[0][0] && field[0][0] === field[1][0] && field[1][0] === field[2][0]) {
@@ -56,6 +63,7 @@ function checkWin(field) {
         renderSymbolInCell(field[0][0], 1, 0, 'red');
         renderSymbolInCell(field[0][0], 2, 0, 'red');
         alert(field[0][0]);
+        endGame = true;
     }
 
     if (field[0][1] && field[0][1] === field[1][1] && field[1][1] === field[2][1]) {
@@ -63,6 +71,7 @@ function checkWin(field) {
         renderSymbolInCell(field[0][1], 1, 1, 'red');
         renderSymbolInCell(field[0][1], 2, 1, 'red');
         alert(field[0][1]);
+        endGame = true;
     }
 
     if (field[0][2] && field[0][2] === field[1][2] && field[1][2] === field[2][2]) {
@@ -70,35 +79,41 @@ function checkWin(field) {
         renderSymbolInCell(field[0][2], 0, 2, 'red');
         renderSymbolInCell(field[0][2], 1, 2, 'red');
         renderSymbolInCell(field[0][2], 2, 2, 'red');
-        alert(field[0][2])
+        alert(field[0][2]);
+        endGame = true;
     }
 
     if (field[0][0] && field[0][0] === field[1][1] && field[1][1] === field[2][2]) {
         renderSymbolInCell(field[0][0], 0, 0, 'red');
         renderSymbolInCell(field[0][0], 1, 1, 'red');
         renderSymbolInCell(field[0][0], 2, 2, 'red');
-        alert(field[0][0])
+        alert(field[0][0]);
+        endGame = true;
     }
 
     if (field[0][2] && field[0][2] === field[1][1] && field[1][1] === field[2][0]) {
         renderSymbolInCell(field[0][2], 0, 2, 'red');
         renderSymbolInCell(field[0][2], 1, 1, 'red');
         renderSymbolInCell(field[0][2], 2, 0, 'red');
-        alert(field[0][2])
+        alert(field[0][2]);
+        endGame = true;
     }
 }
 
 function cellClickHandler(row, col) {
-    if (FIELD[row][col] !== undefined) {
+    if (endGame) {
+        return
+    }
+    if (field[row][col] !== undefined) {
         return
     }
     if (move === ZERO) {
         renderSymbolInCell(ZERO, row, col);
-        FIELD[row][col] = ZERO;
+        field[row][col] = ZERO;
         move = CROSS;
     } else if (move === CROSS) {
         renderSymbolInCell(CROSS, row, col);
-        FIELD[row][col] = CROSS;
+        field[row][col] = CROSS;
         move = ZERO;
     }
     console.log(`Clicked on cell: ${row}, ${col}, ${move}`);
@@ -106,8 +121,7 @@ function cellClickHandler(row, col) {
     if (count === 9) {
         alert("Победила дружба")
     }
-    console.log(checkWin(FIELD));
-
+    checkWin(field);
 
     /* Пользоваться методом для размещения символа в клетке так:
         renderSymbolInCell(ZERO, row, col);
@@ -132,9 +146,10 @@ function addResetListener() {
 }
 
 function resetClickHandler() {
-    FIELD = [[], [], []];
+    field = [[], [], []];
     count = 0;
     move = CROSS;
+    endGame = false;
     renderGrid(3);
 }
 
