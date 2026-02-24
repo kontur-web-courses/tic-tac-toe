@@ -36,6 +36,8 @@ function checkWinner(field) {
             field[i][0] === field[i][1] &&
             field[i][1] === field[i][2]
         ) {
+            for (let j=0; j<3; j++)
+                renderSymbolInCell(field[i][0], i, j, color = '#900')
             return field[i][0];
         }
     }
@@ -46,6 +48,8 @@ function checkWinner(field) {
             field[0][i] === field[1][i] &&
             field[1][i] === field[2][i]
         ) {
+            for (let j=0; j<3; j++)
+                renderSymbolInCell(field[0][i], j, i, color = '#900')
             return field[0][i];
         }
     }
@@ -55,6 +59,8 @@ function checkWinner(field) {
         field[0][0] === field[1][1] &&
         field[1][1] === field[2][2]
     ) {
+        for (let i=0; i<3; i++)
+            renderSymbolInCell(field[i][i], i, i, color = '#900')
         return field[0][0];
     }
 
@@ -63,6 +69,8 @@ function checkWinner(field) {
         field[0][2] === field[1][1] &&
         field[1][1] === field[2][0]
     ) {
+        for (let i=0; i<3; i++)
+            renderSymbolInCell(field[i][2 - i], i, 2 - i, color = '#900')
         return field[0][2];
     }
 
