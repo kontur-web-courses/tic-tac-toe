@@ -11,6 +11,8 @@ function startGame () {
     renderGrid(3);
 }
 
+
+
 function renderGrid (dimension) {
     container.innerHTML = '';
 
