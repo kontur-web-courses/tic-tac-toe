@@ -110,12 +110,24 @@ function checkWinner() {
 
     return null;
 }
+
+function aIclick(){
+    if (hasWinner)
+        return;
+    let row = Math.floor(Math.random() * size);
+    let col = Math.floor(Math.random() * size);
+    let result = cellClickHandler(row, col);
+    if (result === false) {
+        aIclick();
+    }
+}
+
 function cellClickHandler (row, col) {
     if (hasWinner) {
         return;
     }
     if (field[row][col] !== undefined) {
-        return;
+        return false;
     }
     if (current_player === CROSS) {
         field[row][col] = CROSS;
@@ -134,10 +146,13 @@ function cellClickHandler (row, col) {
         hasWinner = true;
     } else if (counter === size * size) {
         alert("Победила дружба")
+    } else if (current_player === ZERO) {
+        aIclick();
     }
 
     console.log(`Clicked on cell: ${row}, ${col}`);
     console.log(field);
+    return true;
 
 
     /* Пользоваться методом для размещения символа в клетке так:
