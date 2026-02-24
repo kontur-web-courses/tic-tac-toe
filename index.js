@@ -45,6 +45,7 @@ function cellClickHandler(row, col) {
     field[row][col] = player;
     renderSymbolInCell(player ? CROSS : ZERO, row, col);
     player = !player;
+    checkWinner()
     counter++;
   } else if (counter === size * size) {
     alert("Победила дружба");
@@ -58,34 +59,40 @@ function cellClickHandler(row, col) {
 function checkWinner() {
   for (let i = 0; i < field.length; i++) {
     let found = true;
-    for (let j = 1; j < field[i].length; j++) {
-      if (field[i][j - 1] !== field[i][j] && field[i][i] === null) {
+    for (let j = 0; j < field[i].length; j++) {
+      if (j > 0 && field[i][j - 1] !== field[i][j] || field[i][j] === null) {
         found = false;
+        break;
       }
     }
     if (found) {
       winner = field[i][0];
       winnerRow = i;
       colorWinner();
-      alert(player ? "Крестики" : "Нолики");
+      alert(player ? "Нолики" : "Крестики");
       break;
     }
-    for (let j = 1; j < field[i].length; j++) {
-      if (field[j - 1][i] !== field[i][j] && field[i][i] === null) {
+  }
+  for (let i = 0; i < field.length; i++) {
+    let found = true;
+    for (let j = 0; j < field[i].length; j++) {
+      if (j > 0 && field[j - 1][i] !== field[j][i] || field[j][i] === null) {
         found = false;
+        break;
       }
     }
     if (found) {
       winner = field[0][i];
       winnerCol = i;
       colorWinner();
+      alert(player ? "Нолики" : "Крестики");
       break;
     }
   }
 
   let found = true;
-  for (let i = 1; i < size; i++) {
-    if (field[i - 1][size - i - 1] !== field[i][i] && field[i][i] !== null) {
+  for (let i = 0; i < size; i++) {
+    if (i > 0 && field[i - 1][size - i - 1] !== field[i][i] || field[i][i] === null) {
       found = false;
     }
     if (found) {
@@ -94,9 +101,9 @@ function checkWinner() {
       break;
     }
   }
-  for (let i = 1; i < size; i++) {
+  for (let i = 0; i < size; i++) {
     if (
-      field[i - 1][size - i - 1] !== field[i][size - i && field[i][i] !== null]
+      i > 0 && field[i - 1][size - i - 1] !== field[i][size - i || field[i][i] === null]
     ) {
       found = false;
     }
