@@ -6,6 +6,7 @@ const container = document.getElementById('fieldWrapper');
 
 let current_player = CROSS;
 let field = [[], [], []];
+let counter = 0;
 
 startGame();
 addResetListener();
@@ -30,6 +31,9 @@ function renderGrid (dimension) {
 }
 
 function cellClickHandler (row, col) {
+    if (field[row][col] !== undefined) {
+        return;
+    }
     if (current_player === CROSS) {
         field[row][col] = CROSS;
         renderSymbolInCell(CROSS, row, col);
@@ -38,6 +42,10 @@ function cellClickHandler (row, col) {
         field[row][col] = ZERO;
         renderSymbolInCell(ZERO, row, col);
         current_player = CROSS;
+    }
+    counter++;
+    if (counter === 9) {
+        alert("Победила дружба")
     }
     console.log(`Clicked on cell: ${row}, ${col}`);
     console.log(field);
