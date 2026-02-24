@@ -31,13 +31,93 @@ function renderGrid(dimension) {
     }
 }
 
-function cellClickHandler(row, col) {
-    if (field[row][col] === EMPTY) {
-        renderSymbolInCell(ZERO, row, col);
+function cellClickHandler (row, col) {
+    // Проверяем, не занята ли клетка
+    if (field[row][col] !== EMPTY) {
+        return;
+    }
+    
+    // Определяем текущего игрока 
+    let filledCount = 0;
+    for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+            if (field[i][j] !== EMPTY) {
+                filledCount++;
+            }
+        }
+    }
+    
+    const currentPlayer = (filledCount % 2 === 0) ? CROSS : ZERO;
+
+    field[row][col] = currentPlayer;
+
+    renderSymbolInCell(currentPlayer, row, col);
+    
+    // Проверяем победителя
+    const winner = checkWinner();
+    if (winner) {
+        const winnerName = (winner === CROSS) ? 'Крестики' : 'Нолики';
+        alert(`Победитель: ${winnerName} (${winner})!`);
+        return;
+    }
+
+    // ничья
+    if (checkDraw()) {
+        alert('Победила дружба!');
+        return;
     }
 }
 
-function renderSymbolInCell(symbol, row, col, color = '#333') {
+function checkDraw() {
+    for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+            if (field[i][j] === EMPTY) {
+                return false; // Есть пустая клетка - игра не закончена
+            }
+        }
+    }
+    return true; // Все клетки заполнены
+}
+
+
+function checkWinner() {
+    // горизонтали
+    for (let i = 0; i < 3; i++) {
+        if (field[i][0] !== EMPTY && 
+            field[i][0] === field[i][1] && 
+            field[i][1] === field[i][2]) {
+            return field[i][0];
+        }
+    }
+    
+    // вертикали
+    for (let j = 0; j < 3; j++) {
+        if (field[0][j] !== EMPTY && 
+            field[0][j] === field[1][j] && 
+            field[1][j] === field[2][j]) {
+            return field[0][j];
+        }
+    }
+    
+    // диагональ (слева направо)
+    if (field[0][0] !== EMPTY && 
+        field[0][0] === field[1][1] && 
+        field[1][1] === field[2][2]) {
+        return field[0][0];
+    }
+    
+    // диагональ (справа налево)
+    if (field[0][2] !== EMPTY && 
+        field[0][2] === field[1][1] && 
+        field[1][1] === field[2][0]) {
+        return field[0][2];
+    }
+    
+    return null;
+}
+
+
+function renderSymbolInCell (symbol, row, col, color = '#333') {
     const targetCell = findCell(row, col);
 
     targetCell.textContent = symbol;
@@ -55,12 +135,15 @@ function addResetListener() {
 }
 
 function resetClickHandler() {
+    console.log('reset!');
+    // Очищаем поле
     for (let i = 0; i < 3; i++) {
         for (let j = 0; j < 3; j++) {
             field[i][j] = EMPTY;
-            renderSymbolInCell(EMPTY, i, j)
         }
     }
+    // Перерисовываем сетку
+    renderGrid(3);
 }
 
 
