@@ -7,6 +7,7 @@ const container = document.getElementById('fieldWrapper');
 let current_player = CROSS;
 let field = [[], [], []];
 let counter = 0;
+let hasWinner = false;
 
 startGame();
 addResetListener();
@@ -76,6 +77,9 @@ function checkWinner(field) {
 
 }
 function cellClickHandler (row, col) {
+    if (hasWinner) {
+        return;
+    }
     if (field[row][col] !== undefined) {
         return;
     }
@@ -93,8 +97,8 @@ function cellClickHandler (row, col) {
 
     if (winner) {
         alert(`Победил ${winner}`);
-    }
-    if (counter === 9) {
+        hasWinner = true;
+    } else if (counter === 9) {
         alert("Победила дружба")
     }
 
@@ -125,6 +129,15 @@ function addResetListener () {
 }
 
 function resetClickHandler () {
+    current_player = CROSS;
+    counter = 0;
+    hasWinner = false;
+    for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 3; col++) {
+            renderSymbolInCell(EMPTY, row, col);
+            field[row][col] = undefined;
+        }
+    }
     console.log('reset!');
 }
 
