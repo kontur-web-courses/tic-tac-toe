@@ -9,17 +9,18 @@ const field = [
     [EMPTY, EMPTY, EMPTY],
 ]
 
-startGame();
-addResetListener();
+let gameState = Object();
+gameState.hasWinner = false;
 
-function startGame() {
-    renderGrid(3);
+startGame(gameState);
+addResetListener(gameState);
+
+function startGame(gameState) {
+    renderGrid(3, gameState);
 }
 
-function renderGrid(dimension) {
+function renderGrid(dimension, gameState) {
     container.innerHTML = '';
-    let gameState = Object();
-    gameState.hasWinner = false;
 
     for (let i = 0; i < dimension; i++) {
         const row = document.createElement('tr');
@@ -53,11 +54,13 @@ function cellClickHandler (row, col, gameState) {
 
     renderSymbolInCell(currentPlayer, row, col);
 
-    const winner = checkWinner();
-    if (winner) {
+    const winnerInfo = checkWinner();
+    if (winnerInfo) {
         gameState.hasWinner = true;
-        const winnerName = (winner === CROSS) ? 'Крестики' : 'Нолики';
-        alert(`Победитель: ${winnerName} (${winner})!`);
+        const winnerName = (winnerInfo.winner === CROSS) ? 'Крестики' : 'Нолики';
+
+        highlightWinningCells(winnerInfo.cells);
+        alert(`Победитель: ${winnerName} (${winnerInfo.winner})!`);
         return;
     }
 
@@ -70,50 +73,64 @@ function checkDraw() {
     for (let i = 0; i < 3; i++) {
         for (let j = 0; j < 3; j++) {
             if (field[i][j] === EMPTY) {
-                return false; // Есть пустая клетка - игра не закончена
+                return false;
             }
         }
     }
-    return true; // Все клетки заполнены
+    return true;
 }
 
 
 function checkWinner() {
-    // горизонтали
     for (let i = 0; i < 3; i++) {
         if (field[i][0] !== EMPTY && 
             field[i][0] === field[i][1] && 
             field[i][1] === field[i][2]) {
-            return field[i][0];
+            return {
+                winner: field[i][0],
+                cells: [[i, 0], [i, 1], [i, 2]]
+            };
         }
     }
-    
-    // вертикали
+
     for (let j = 0; j < 3; j++) {
         if (field[0][j] !== EMPTY && 
             field[0][j] === field[1][j] && 
             field[1][j] === field[2][j]) {
-            return field[0][j];
+            return {
+                winner: field[0][j],
+                cells: [[0, j], [1, j], [2, j]]
+            };
         }
     }
-    
-    // диагональ (слева направо)
+
     if (field[0][0] !== EMPTY && 
         field[0][0] === field[1][1] && 
         field[1][1] === field[2][2]) {
-        return field[0][0];
+        return {
+            winner: field[0][0],
+            cells: [[0, 0], [1, 1], [2, 2]]
+        };
     }
-    
-    // диагональ (справа налево)
+
     if (field[0][2] !== EMPTY && 
         field[0][2] === field[1][1] && 
         field[1][1] === field[2][0]) {
-        return field[0][2];
+        return {
+            winner: field[0][2],
+            cells: [[0, 2], [1, 1], [2, 0]]
+        };
     }
     
     return null;
 }
 
+function highlightWinningCells(cells) {
+    cells.forEach(([row, col]) => {
+        const cell = findCell(row, col);
+        cell.style.color = 'red';
+    });
+}
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
     const targetCell = findCell(row, col);
@@ -127,18 +144,19 @@ function findCell(row, col) {
     return targetRow.querySelectorAll('td')[col];
 }
 
-function addResetListener() {
+function addResetListener(gameState) {
     const resetButton = document.getElementById('reset');
-    resetButton.addEventListener('click', resetClickHandler);
+    resetButton.addEventListener('click', () => resetClickHandler(gameState));
 }
 
-function resetClickHandler() {
+function resetClickHandler(gameState) {
     for (let i = 0; i < 3; i++) {
         for (let j = 0; j < 3; j++) {
             field[i][j] = EMPTY;
             renderSymbolInCell(EMPTY, i, j);
         }
     }
+    gameState.hasWinner = false;
 }
 
 
