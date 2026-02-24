@@ -35,7 +35,11 @@ function renderGrid (dimension) {
 
 function cellClickHandler (row, col) {
     if (endFlag) return;
+<<<<<<< HEAD
+
+=======
     
+>>>>>>> c83a4e3b9f647f8a8ee4f830a5eab757fec31205
     currentPlayer = MAXCOUNT++ % 2 === 0 ? CROSS : ZERO;
     if (FIELD[row][col] !== EMPTY) {
         console.log('Cell is not empty!');
@@ -46,6 +50,13 @@ function cellClickHandler (row, col) {
     renderSymbolInCell(currentPlayer, row, col);
     let winCells = checkWin();
     if (winCells !== null) {
+<<<<<<< HEAD
+        winCells.forEach(cell =>
+            renderSymbolInCell(FIELD[cell[0]][cell[1]], cell[0], cell[1], COLOR_RED));
+        endFlag = true;
+    }
+    PrintDrowIfEnd();
+=======
         winCells.forEach(cell => 
             renderSymbolInCell(FIELD[cell[0]][cell[1]], cell[0], cell[1], COLOR_RED));
         endFlag = true;
@@ -90,7 +101,52 @@ function resetClickHandler () {
     MAXCOUNT = 0;
     endFlag = false;
     console.log('reset!');
+>>>>>>> c83a4e3b9f647f8a8ee4f830a5eab757fec31205
 }
+
+function checkWin () {
+    for (let i = 0; i < FIELD.length; i++) {
+        if (FIELD[i][0] === FIELD[i][1] && FIELD[i][1] === FIELD[i][2] && FIELD[i][0] !== EMPTY) {
+            alert('Победил игрок ' + FIELD[i][0]);
+            return [[i, 0], [i, 1], [i, 2]];
+        }
+        if (FIELD[0][i] === FIELD[1][i] && FIELD[1][i] === FIELD[2][i] && FIELD[0][i] !== EMPTY) {
+            alert('Победил игрок ' + FIELD[0][i]);
+            return [[0, i], [1, i], [2, i]];
+        }
+    }
+
+    if (FIELD[0][0] === FIELD[1][1] && FIELD[1][1] === FIELD[2][2] && FIELD[0][0] !== EMPTY) {
+        alert('Победил игрок ' + FIELD[0][0]);
+        return [[0, 0], [1, 1], [2, 2]];
+    }
+    if (FIELD[0][2] === FIELD[1][1] && FIELD[1][1] === FIELD[2][0] && FIELD[0][2] !== EMPTY) {
+        alert('Победил игрок ' + FIELD[0][2]);
+        return [[0, 2], [1, 1], [2, 0]];
+    }
+
+    return null;
+}
+
+function PrintDrowIfEnd(){
+    if (MAXCOUNT === 9){
+        alert("Победила дружба");
+        endFlag = true;
+    }
+}
+
+function resetClickHandler() {
+    console.log('reset!');
+    counter = 0;
+    winner = undefined;
+    for (let i = 0; i < FIELD.length; i++) {
+        for (let j = 0; j < FIELD[i].length; j++) {
+            FIELD[i][j] = EMPTY;
+            renderSymbolInCell(EMPTY, i, j);
+        }
+    }
+}
+
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
     const targetCell = findCell(row, col);
@@ -109,7 +165,10 @@ function addResetListener () {
     resetButton.addEventListener('click', resetClickHandler);
 }
 
+<<<<<<< HEAD
+=======
 
+>>>>>>> c83a4e3b9f647f8a8ee4f830a5eab757fec31205
 
 /* Test Function */
 /* Победа первого игрока */
