@@ -111,15 +111,37 @@ function checkWinner() {
     return null;
 }
 
-function aIclick(){
-    if (hasWinner)
+function aIclick() {
+    if (hasWinner) {
         return;
-    let row = Math.floor(Math.random() * size);
-    let col = Math.floor(Math.random() * size);
-    let result = cellClickHandler(row, col);
-    if (result === false) {
-        aIclick();
     }
+
+    for (let row = 0; row < size; row++) {
+        for (let col = 0; col < size; col++) {
+
+            if (field[row][col] === undefined) {
+
+                field[row][col] = ZERO;
+
+                if (checkWinner() === ZERO) {
+                    field[row][col] = undefined;
+                    cellClickHandler(row, col);
+                    return;
+                }
+
+                field[row][col] = undefined;
+            }
+        }
+    }
+
+    let row, col;
+
+    do {
+        row = Math.floor(Math.random() * size);
+        col = Math.floor(Math.random() * size);
+    } while (field[row][col] !== undefined);
+
+    cellClickHandler(row, col);
 }
 
 function cellClickHandler (row, col) {
@@ -153,11 +175,6 @@ function cellClickHandler (row, col) {
     console.log(`Clicked on cell: ${row}, ${col}`);
     console.log(field);
     return true;
-
-
-    /* Пользоваться методом для размещения символа в клетке так:
-        renderSymbolInCell(ZERO, row, col);
-     */
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
