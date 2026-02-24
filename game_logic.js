@@ -16,7 +16,7 @@ class GameLogic{
 
     PlaceFigure (row, col){
         const index = this.IndexCell(row, col);
-        board[index] = this.currentFigure;
+        this.board[index] = this.currentFigure;
         this.currentFigure = !this.currentFigure;
     }
 

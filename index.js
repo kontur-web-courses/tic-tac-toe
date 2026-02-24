@@ -1,3 +1,30 @@
+class GameLogic{
+    constructor(){
+        this.board = new Array(9);
+        this.currentFigure = true;
+    }
+
+    CheckWin () {
+        const win_coord = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
+        for(const coords of win_coord){
+            if (this.board[coords[0]] === this.board[coords[1]] === this.board[coords[2]]){
+                return coords;
+            }
+        return [];
+        }
+    }
+
+    PlaceFigure (row, col){
+        const index = this.IndexCell(row, col);
+        this.board[index] = this.currentFigure;
+        this.currentFigure = !this.currentFigure;
+    }
+
+    IndexCell(row, col){
+        return (row - 1) * 3 + (col - 1)
+    }
+}
+
 const CROSS = 'X';
 const ZERO = 'O';
 const EMPTY = ' ';
@@ -6,7 +33,7 @@ const container = document.getElementById('fieldWrapper');
 
 startGame();
 addResetListener();
-let game = new GameLogic
+let game = new GameLogic();
 
 function startGame () {
     renderGrid(3);
@@ -32,15 +59,18 @@ function renderGrid (dimension) {
 function cellClickHandler (row, col) {
     // Пиши код тут
     console.log(`Clicked on cell: ${row}, ${col}`);
-
-
-
-
-    game.CheckWin()
-
-    /* Пользоваться методом для размещения символа в клетке так:
-        renderSymbolInCell(ZERO, row, col);
-     */
+    let figure = null;
+    if (game.currentFigure){
+        figure = CROSS;
+    }
+    else{
+        figure = ZERO
+    }
+    renderSymbolInCell(figure, row, col)
+    let finish = game.CheckWin();
+    if (finish.length != 0){
+        // КОНЕЦ ИГРЫ
+    }
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
