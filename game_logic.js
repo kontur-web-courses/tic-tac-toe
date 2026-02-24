@@ -1,7 +1,7 @@
-class GameLogec{
+class GameLogic{
     constructor(){
         this.board = new Array(9);
-        this.currentFigure = 1;
+        this.currentFigure = true;
     }
 
     CheckWin () {
@@ -14,5 +14,13 @@ class GameLogec{
         }
     }
 
+    PlaceFigure (row, col){
+        const index = this.IndexCell(row, col);
+        board[index] = this.currentFigure;
+        this.currentFigure = !this.currentFigure;
+    }
 
+    IndexCell(row, col){
+        return (row - 1) * 3 + (col - 1)
+    }
 }

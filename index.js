@@ -6,6 +6,7 @@ const container = document.getElementById('fieldWrapper');
 
 startGame();
 addResetListener();
+let game = new GameLogic
 
 function startGame () {
     renderGrid(3);
@@ -32,6 +33,10 @@ function cellClickHandler (row, col) {
     // Пиши код тут
     console.log(`Clicked on cell: ${row}, ${col}`);
 
+
+
+
+    game.CheckWin()
 
     /* Пользоваться методом для размещения символа в клетке так:
         renderSymbolInCell(ZERO, row, col);
