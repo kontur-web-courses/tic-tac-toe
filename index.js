@@ -3,12 +3,30 @@ const ZERO = 'O';
 const EMPTY = ' ';
 
 const container = document.getElementById('fieldWrapper');
+const grid = [[EMPTY, EMPTY, EMPTY], [EMPTY, EMPTY, EMPTY], [EMPTY, EMPTY, EMPTY]];
 
 startGame();
 addResetListener();
 
 function startGame () {
     renderGrid(3);
+}
+
+function getGridState(grid){
+    for (let index = 0; index < grid.length; index++) {
+        if (grid[index][0] === grid[index][1] === grid[index][2] !== EMPTY){
+            return grid[index][0] == CROSS ? CROSS : ZERO;
+        }
+        if (grid[0][index] === grid[1][index] === grid[2][index] !== EMPTY){
+            return grid[0][index] == CROSS ? CROSS : ZERO
+        }
+    }
+
+    if ((grid[0][0] === grid[1][1] === grid[2][2] !== EMPTY) ||
+        (grid[2][0] === grid[1][1] === grid[0][2] !== EMPTY)){
+            return grid[1][1] == CROSS ? CROSS : ZERO
+        }
+    return EMPTY;
 }
 
 function renderGrid (dimension) {
