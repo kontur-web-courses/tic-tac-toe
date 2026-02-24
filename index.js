@@ -1,14 +1,18 @@
 const CROSS = 'X';
 const ZERO = 'O';
 const EMPTY = ' ';
-
+const FIELD = [ [EMPTY, EMPTY, EMPTY], [EMPTY, EMPTY, EMPTY], [EMPTY, EMPTY, EMPTY]]
 const container = document.getElementById('fieldWrapper');
+let currentField = CROSS;
+
 
 startGame();
 addResetListener();
 
 function startGame () {
     renderGrid(3);
+
+
 }
 
 function renderGrid (dimension) {
@@ -27,13 +31,20 @@ function renderGrid (dimension) {
 }
 
 function cellClickHandler (row, col) {
-    // Пиши код тут
-    console.log(`Clicked on cell: ${row}, ${col}`);
+    if (FIELD[row][col] !== EMPTY) {
+        return;
+    }
 
+    FIELD[row][col] = currentField;
+    renderSymbolInCell(currentField, row, col);
 
-    /* Пользоваться методом для размещения символа в клетке так:
-        renderSymbolInCell(ZERO, row, col);
-     */
+    console.log(`Игрок ${currentField} сходил в клетку: ${row}, ${col}`);
+
+    if (FIELD.flat().every(cell => cell !== EMPTY)) {
+        alert("Победила дружба");
+    }
+
+    currentField = currentField === CROSS ? ZERO : CROSS;
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
