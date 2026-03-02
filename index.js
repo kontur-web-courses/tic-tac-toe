@@ -1,6 +1,10 @@
 const CROSS = 'X';
 const ZERO = 'O';
 const EMPTY = ' ';
+const FIELD_SIZE = 8;
+let currentPlayer = CROSS;
+let field = createEmptyField(FIELD_SIZE);
+let isGameOver = false;
 
 const container = document.getElementById('fieldWrapper');
 
@@ -8,7 +12,10 @@ startGame();
 addResetListener();
 
 function startGame () {
-    renderGrid(3);
+    field = createEmptyField(FIELD_SIZE);
+    currentPlayer = CROSS;
+    isGameOver = false;
+    renderGrid(FIELD_SIZE);
 }
 
 function renderGrid (dimension) {
@@ -30,10 +37,57 @@ function cellClickHandler (row, col) {
     // Пиши код тут
     console.log(`Clicked on cell: ${row}, ${col}`);
 
+    if (field[row][col] === EMPTY && !isGameOver && currentPlayer === CROSS) {
+        field[row][col] = currentPlayer;
+        renderSymbolInCell(currentPlayer, row, col);
 
-    /* Пользоваться методом для размещения символа в клетке так:
-        renderSymbolInCell(ZERO, row, col);
-     */
+        const winningLine = getWinningLine();
+        if (winningLine) {
+            for (const pair of winningLine) {
+                renderSymbolInCell(currentPlayer, pair[0], pair[1], 'red');
+            }
+            alert("Победил " + currentPlayer);
+            isGameOver = true;
+            return;
+        }
+
+        currentPlayer = currentPlayer === CROSS ? ZERO : CROSS;
+    }
+
+    if (field.every(col => col.every(cell => cell !== EMPTY))) {
+        alert("Победила дружба")
+        isGameOver = true;
+    }
+}
+
+function getWinningLine() {
+    const size = field.length;
+
+    for (let i = 0; i < size; i++) {
+        const rowSymbol = field[i][0];
+        if (rowSymbol !== EMPTY && field[i].every(cell => cell === rowSymbol)) {
+            return field[i].map((_, col) => [i, col]);
+        }
+
+        const colSymbol = field[0][i];
+        if (colSymbol !== EMPTY && field.every(row => row[i] === colSymbol)) {
+            return field.map((_, row) => [row, i]);
+        }
+    }
+
+    if (field[0][0] !== EMPTY && field.every((row, idx) => row[idx] === field[0][0])) {
+        return field.map((_, idx) => [idx, idx]);
+    }
+
+    if (field[0][size - 1] !== EMPTY && field.every((row, idx) => row[size - 1 - idx] === field[0][size - 1])) {
+        return field.map((_, idx) => [idx, size - 1 - idx]);
+    }
+
+    return null;
+}
+
+function createEmptyField(size) {
+    return Array.from({ length: size }, () => Array(size).fill(EMPTY));
 }
 
 function renderSymbolInCell (symbol, row, col, color = '#333') {
@@ -55,6 +109,10 @@ function addResetListener () {
 
 function resetClickHandler () {
     console.log('reset!');
+    currentPlayer = CROSS;
+    field = createEmptyField(FIELD_SIZE);
+    isGameOver = false;
+    renderGrid(FIELD_SIZE);
 }
 
 
